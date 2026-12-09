@@ -2,7 +2,7 @@ id,title,role,moscow,points,value,sprint,fr_ids,issue
 US-01,Register New Club,Club Leader,Should,3,4,2,FR-08,-
 US-02,Approve or Reject Club,Administrator,Should,3,4,2,FR-08,-
 US-03,Publish an Event,Club Leader,Must,5,5,1,FR-01 FR-08,#6
-US-04,Browse Upcoming Events,Student,Must,3,5,1,FR-01 FR-07,7
+US-04,Browse Upcoming Events,Student,Must,3,5,1,FR-01 FR-07,#7
 US-05,Register for an Open Event,Student,Must,5,5,1,FR-02 FR-03 FR-04,#8
 US-06,Reject Duplicate Registration,Student,Must,2,4,1,FR-04,#9
 US-07,Reject Over-Capacity Registration,Student,Must,3,5,1,FR-03,#10
