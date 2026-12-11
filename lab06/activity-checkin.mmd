@@ -1,0 +1,25 @@
+%% Check-in at the door: activity diagram · v1.0 · 2026-12-11
+flowchart LR
+    subgraph Student
+        Start((Start)) --> ShowID[Show student ID at door]
+        NotifyError[Receive error message] --> EndFail((End))
+        ReceiveOK[Receive check-in confirmation] --> EndOK((End))
+    end
+
+    subgraph Organiser
+        ShowID --> ScanID[Enter or scan student ID]
+        ViewError[Inform student of issue] --> NotifyError
+    end
+
+    subgraph ClubHub["Club Hub"]
+        ScanID --> D1{Valid registration?}
+        D1 -->|"[not registered]"| ViewError
+        D1 -->|"[registered]"| D2{Already checked in?}
+        D2 -->|"[already checked in]"| ViewError
+        D2 -->|"[not yet checked in]"| Fork["=== FORK ==="]
+        Fork --> Mark[Mark status CheckedIn]
+        Fork --> Attend[Update event attendance]
+        Mark --> Join["=== JOIN ==="]
+        Attend --> Join
+        Join --> ReceiveOK
+    end

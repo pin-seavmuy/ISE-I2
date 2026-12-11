@@ -1,0 +1,35 @@
+%% Register for an event: main flow and alternatives · v1.0 · 2026-12-11
+sequenceDiagram
+    actor S as Student
+    participant CLI
+    participant RS as RegistrationService
+    participant ER as EventRepository
+    participant RR as RegistrationRepository
+
+    S->>CLI: register E001
+    CLI->>RS: registerStudent("e20230001", "E001", now)
+    activate RS
+
+    RS->>ER: findById("E001")
+    ER-->>RS: Event
+
+    RS->>RR: findActive("e20230001", "E001")
+    RR-->>RS: optional<Registration>
+
+    RS->>RR: countActive("E001")
+    RR-->>RS: int
+
+    alt already registered
+        RS-->>CLI: throw RegistrationError
+        CLI-->>S: "You are already registered"
+    else event is full
+        RS-->>CLI: throw RegistrationError
+        CLI-->>S: "Event is full"
+    else
+        RS->>RR: save(registration)
+        RR-->>RS: void
+        RS-->>CLI: Registration
+        CLI-->>S: "Registration confirmed for E001"
+    end
+
+    deactivate RS
