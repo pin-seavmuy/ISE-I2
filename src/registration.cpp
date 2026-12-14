@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 ITC Club Hub contributors
 #include "clubhub/registration.hpp"
+#include "clubhub/registration_rules.hpp"
 #include "clubhub/CancellationPolicy.hpp"
 #include <utility>
 
@@ -22,22 +23,14 @@ namespace clubhub {
     }
 
     void Registration::cancel(std::chrono::sys_seconds now, std::chrono::sys_seconds eventStart) {
-        if (status_ == RegistrationStatus::CheckedIn) {
-            throw RegistrationError{"Cannot cancel after check-in"};
-        }
-        if (status_ == RegistrationStatus::Cancelled) {
-            throw RegistrationError{"Registration is already cancelled"};
-        }
-        if (status_ == RegistrationStatus::Registered && !canCancel(now, eventStart)) {
-            throw RegistrationError{"Cancellation closes 24 hours before event start (BR-03)"};
-        }
-        status_ = RegistrationStatus::Cancelled;
+    const RegistrationStatus target = next(status_, Trigger::Cancel);
+    if (!canCancel(now, eventStart)) {
+        throw RegistrationError{"Cancellation closes 24 hours before event start (BR-03)"};
+    }
+    status_ = target;
     }
 
     void Registration::checkIn() {
-        if (status_ != RegistrationStatus::Registered) {
-            throw RegistrationError{"Only Registered students can check in"};
-        }
-        status_ = RegistrationStatus::CheckedIn;
+        status_ = next(status_, Trigger::CheckIn);
     }
 } // namespace clubhub

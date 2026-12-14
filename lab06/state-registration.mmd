@@ -1,0 +1,13 @@
+%% ITC Club Hub: Registration state machine · v1.0 · 2026-12-14
+stateDiagram-v2
+    [*] --> Registered : register [seat free]
+    [*] --> Waitlisted : register [event full]
+
+    Waitlisted --> Registered : seatFreed
+    Waitlisted --> Cancelled : cancel [start - now >= 24 h]
+
+    Registered --> CheckedIn : checkIn
+    Registered --> Cancelled : cancel [start - now >= 24 h]
+
+    CheckedIn --> [*]
+    Cancelled --> [*]
