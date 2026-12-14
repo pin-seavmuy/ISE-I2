@@ -1,0 +1,29 @@
+%% Monthly activity report sequence diagram · v1.0 · 2026-12-14
+sequenceDiagram
+    actor A as Administrator
+    participant CLI
+    participant RepSvc as ReportService
+    participant ER as EventRepository
+    participant RR as RegistrationRepository
+
+    A->>CLI: report 2026-12
+    CLI->>RepSvc: generateMonthlyReport(2026, 12)
+    activate RepSvc
+
+    RepSvc->>ER: findByMonth(2026, 12)
+    ER-->>RepSvc: vector<Event>
+
+    loop for each event in month
+        RepSvc->>RR: countActive(event.id)
+        RR-->>RepSvc: int (registrations)
+        RepSvc->>RR: countCheckedIn(event.id)
+        RR-->>RepSvc: int (checkIns)
+    end
+
+    opt totalRegistrations > 0
+        RepSvc->>RepSvc: compute attendanceRate = checkIns / totalRegistrations
+    end
+
+    RepSvc-->>CLI: MonthlyReport
+    deactivate RepSvc
+    CLI-->>A: display monthly report table

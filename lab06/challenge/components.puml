@@ -1,0 +1,22 @@
+@startuml
+' ITC Club Hub: component diagram · v1.0 · 2026-12-14
+component "clubhub-cli" as CLI
+component "clubhub_core" as Core
+component "clubhub_storage" as Storage
+
+interface EventRepository
+interface RegistrationRepository
+
+artifact "events.csv" as EvCsv
+artifact "registrations.csv" as RegCsv
+
+CLI ..> Core : uses
+Core --( EventRepository
+Core --( RegistrationRepository
+
+Storage -- EventRepository
+Storage -- RegistrationRepository
+
+Storage ..> EvCsv : reads/writes
+Storage ..> RegCsv : reads/writes
+@enduml
