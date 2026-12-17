@@ -1,0 +1,44 @@
+@startuml
+title Check-in at the door
+state "Student" as E1 {
+  state "Enter event" as E8
+  state E9 <<end>>
+  state E10 <<start>>
+  state "Show student ID at the door" as E11
+}
+state "Organiser" as E2 {
+  state "Send student to the club desk" as E7
+  state E12 <<choice>>
+  state "Type student ID in the CLI" as E13
+  state E14 <<choice>>
+  state "Inform: already checked in" as E17
+  state "Confirm check-in to student" as E18
+  state E19 <<end>>
+  state E20 <<end>>
+}
+state "Clubhub" as E3 {
+  state "Mark registration CheckedIn" as E4
+  state "Look up registration" as E5
+  state E6 <<fork>>
+  state "Update event attendance" as E15
+  state E16 <<join>>
+}
+E16 --> E18
+E12 --> E7 : [no]
+E4 --> E16
+E7 --> E20
+E14 --> E17 : [yes]
+E15 --> E16
+E17 --> E19
+E12 --> E14 : [yes]
+E5 --> E12
+E6 --> E4
+E13 --> E5
+E18 --> E8
+E6 --> E15
+E14 --> E6 : [no]
+E11 --> E13
+E10 --> E11
+E8 --> E9
+note left of E12 : Registered for event?
+@enduml

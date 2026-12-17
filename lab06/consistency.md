@@ -1,7 +1,7 @@
 # Model–Code Consistency Check (Lab-06 · Task 3)
 Version 1.0 · 2026-12-11 · Team: I2-ISE
 
-Checked bidirectionally between `lab06/class-diagram.mmd` and `include/clubhub/*.hpp`.
+Checked bidirectionally between `club-hub-domain-class.puml` and `include/clubhub/*.hpp`.
 
 | Diagram element | C++ | ✓ |
 |---|---|---|
