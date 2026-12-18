@@ -14,6 +14,9 @@ add_library(clubhub_core
     src/event_csv.cpp               # Lab-02
     src/Student.cpp                 # Lab-03
     src/ConsoleOutput.cpp           # Lab-03
+    src/club.cpp                    # Lab-06
+    src/registration.cpp            # Lab-06
+    src/registration_rules.cpp      # Lab-06 Task 5
 )
 
 target_include_directories(clubhub_core PUBLIC include)
@@ -83,3 +86,12 @@ add_executable(cancellation_rule_test
 target_include_directories(cancellation_rule_test PRIVATE include)
 target_link_libraries(cancellation_rule_test PRIVATE GTest::gtest_main)
 gtest_discover_tests(cancellation_rule_test)
+
+# ==============================================================================
+# Lab-06 Task 5: Registration State Machine Rules Test
+# ==============================================================================
+add_executable(registration_rules_test
+    tests/registration_rules_test.cpp
+)
+target_link_libraries(registration_rules_test PRIVATE clubhub_core GTest::gtest_main)
+gtest_discover_tests(registration_rules_test)

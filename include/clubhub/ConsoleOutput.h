@@ -3,15 +3,9 @@
 #pragma once
 #include <string>
 #include <string_view>
+#include "clubhub/registration.hpp"
 
 namespace clubhub {
-
-    enum class RegistrationStatus {
-        Registered,
-        Cancelled,
-        CheckedIn,
-        Waitlisted
-    };
 
     // Returns plain text label (e.g. "[REGISTERED]")
     std::string_view statusLabel(RegistrationStatus s);

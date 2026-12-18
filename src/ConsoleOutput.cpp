@@ -15,15 +15,29 @@ namespace clubhub {
         return "[UNKNOWN]";
     }
 
-    bool colourEnabled(bool noColorFlag) {
+    // bool colourEnabled(bool noColorFlag) {
+    //     if (noColorFlag) return false;
+    //     // Check if NO_COLOR environment variable is set
+    //     const char* envNoColor = std::getenv("NO_COLOR");
+    //     if (envNoColor != nullptr && envNoColor[0] != '\0') {
+    //         return false;
+    //     }
+    //     return true;
+    // }
+        bool colourEnabled(bool noColorFlag) {
         if (noColorFlag) return false;
-        // Check if NO_COLOR environment variable is set
-        const char* envNoColor = std::getenv("NO_COLOR");
-        if (envNoColor != nullptr && envNoColor[0] != '\0') {
-            return false;
-        }
-        return true;
-    }
+        #ifdef _MSC_VER
+                char* envNoColor = nullptr;
+                size_t len = 0;
+                bool hasNoColor = (_dupenv_s(&envNoColor, &len, "NO_COLOR") == 0 &&
+                                envNoColor != nullptr && envNoColor[0] != '\0');
+                std::free(envNoColor);
+                return !hasNoColor;
+        #else
+                const char* envNoColor = std::getenv("NO_COLOR");
+                return !(envNoColor != nullptr && envNoColor[0] != '\0');
+        #endif
+            }
 
     std::string formatStatus(RegistrationStatus s, bool colour) {
         std::string_view label = statusLabel(s);

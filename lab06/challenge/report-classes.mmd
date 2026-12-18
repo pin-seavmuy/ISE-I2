@@ -1,0 +1,40 @@
+%% Monthly activity report class diagram · v1.0 · 2026-12-14
+classDiagram
+
+class MonthlyReport {
+    -year: int
+    -month: int
+    -generatedAt: sys_seconds
+    +totalEvents() int
+    +overallAttendanceRate() double
+}
+
+class ClubReportSummary {
+    -clubId: int
+    -clubName: string
+    -eventsHeld: int
+    -registrations: int
+    -checkIns: int
+    -attendanceRate: double
+}
+
+class ReportService {
+    +generateMonthlyReport(year: int, month: int) MonthlyReport
+}
+
+class EventRepository {
+    <<interface>>
+    +findById(eventId: string) optional~Event~
+    +findByMonth(year: int, month: int) vector~Event~
+}
+
+class RegistrationRepository {
+    <<interface>>
+    +countActive(eventId: string) int
+    +countCheckedIn(eventId: string) int
+}
+
+MonthlyReport "1" *-- "0..*" ClubReportSummary : summarizes
+ReportService "1" ..> "1" MonthlyReport : produces
+ReportService ..> EventRepository : reads
+ReportService ..> RegistrationRepository : reads

@@ -1,0 +1,52 @@
+@startuml
+' ITC Club Hub: use case diagram · v1.0 · 2026-12-08
+left to right direction
+
+actor Student
+actor Organiser
+actor "Club Leader" as Leader
+actor Administrator as Admin
+actor "Email Service" as Mail
+
+rectangle "ITC Club Hub" {
+    usecase "Browse events" as UC1
+    usecase "Register for event" as UC2
+    usecase "Cancel registration" as UC3
+    usecase "Receive event reminder" as UC4
+    usecase "Identify student" as UC5
+    usecase "Join waiting list" as UC6
+    usecase "Check in student at door" as UC7
+    usecase "View event attendance" as UC8
+    usecase "Register club" as UC9
+    usecase "Publish club event" as UC10
+    usecase "Approve or reject club" as UC11
+    usecase "View monthly activity report" as UC12
+}
+
+' Student associations
+Student -- UC1
+Student -- UC2
+Student -- UC3
+Student -- UC4
+
+' External system association
+UC4 -- Mail
+
+' Organiser associations
+Organiser -- UC7
+Organiser -- UC8
+
+' Club Leader associations
+Leader -- UC9
+Leader -- UC10
+
+' Administrator associations
+Admin -- UC11
+Admin -- UC12
+
+' Exactly one <<include>> (Base -> Included)
+UC2 ..> UC5 : <<include>>
+
+' Exactly one <<extend>> (Extension -> Base)
+UC6 ..> UC2 : <<extend>>
+@enduml
