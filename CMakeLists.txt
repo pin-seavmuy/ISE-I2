@@ -17,6 +17,7 @@ add_library(clubhub_core
     src/club.cpp                    # Lab-06
     src/registration.cpp            # Lab-06
     src/registration_rules.cpp      # Lab-06 Task 5
+    src/registration_service.cpp    # Lab-07 Task 3
 )
 
 target_include_directories(clubhub_core PUBLIC include)
@@ -64,6 +65,7 @@ include(GoogleTest)
 add_executable(clubhub_tests 
     tests/StudentPrivacyTest.cpp
     tests/ConsoleOutputTest.cpp
+    tests/registration_service_test.cpp   # Lab-07 Task 3
 )
 target_link_libraries(clubhub_tests PRIVATE clubhub_core GTest::gtest_main)
 gtest_discover_tests(clubhub_tests)

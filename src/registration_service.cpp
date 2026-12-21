@@ -34,6 +34,9 @@ Registration RegistrationService::registerStudent(
         }
         // TODO 1 (rule BR-02): if r belongs to the same student,
         // throw DuplicateRegistration.
+        if (r.studentId() == studentId) {
+            throw DuplicateRegistration{};
+        }
         ++seatsTaken;
     }
 
