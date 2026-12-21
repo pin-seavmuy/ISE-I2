@@ -9,10 +9,10 @@ Present: Sok Dara, Chan Minea, Pin Seavmuy, Pich Sovann, Tep Bopha
 | Story | Points | Every box of the definition of done ticked? | Done? |
 |-------|--------|---------------------------------------------|-------|
 | US-05 Register for an Open Event | 5 | Yes: builds cleanly, 4 GoogleTest cases pass, red->green commits, PR Part 1 reviewed & merged, PO saw `ctest` pass | Done |
-| US-04 Browse Upcoming Events | 3 | Yes: builds cleanly, unit tests pass, PR reviewed & merged, PO verified output | Done |
-| US-03 Publish an Event | 5 | No: PR not yet merged into `main` and PO has not accepted it | Not done |
+| US-04 Browse Upcoming Events | 3 | No: still in `To do`, no merged code or tests | Not done |
+| US-03 Publish an Event | 5 | No: still in `To do`, no merged code or tests | Not done |
 
-Velocity of Sprint 1: 8 points (done stories only)
+Velocity of Sprint 1: 5 points (done stories only)
 
 ## What the client said
 

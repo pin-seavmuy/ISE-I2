@@ -7,7 +7,7 @@
 | `sprint-planning.md` | Planning poker votes, Sprint 1 goal, and 13-point sprint backlog |
 | `daily-scrum-log.md` | Three dated daily scrums with all members, blockers, and points left |
 | `burndown.md` | Sprint 1 burndown table and Mermaid `xychart-beta` chart |
-| `sprint-review.md` | Done/not-done check, Sprint 1 velocity (8 points), and client remarks |
+| `sprint-review.md` | Done/not-done check, Sprint 1 velocity (5 points), and client remarks |
 | `retrospective.md` | Start / Stop / Continue notes, two Sprint 2 actions, and Sprint 2 Scrum Master |
 | `README.md` | Index of Lab-07 deliverables, reused inputs, code changes, and change log |
 
@@ -32,4 +32,4 @@
 
 | Date | Change |
 |------|--------|
-| 2026-12-21 | Sprint 1 closed: velocity 8 points, Scrum Master of Sprint 2: Pin Seavmuy |
+| 2026-12-21 | Sprint 1 closed: velocity 5 points, Scrum Master of Sprint 2: Pin Seavmuy |

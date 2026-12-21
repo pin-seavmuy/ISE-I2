@@ -30,11 +30,11 @@ Points left on the board: 8
 
 | Member | Finished since last time | Next | Blocker |
 |--------|--------------------------|------|---------|
-| Sok Dara | Verified US-04 working build and accepted story | Prepare Sprint 1 review demo with client | none |
-| Chan Minea | Moved US-04 to Done and updated burndown chart | Prepare Start/Stop/Continue retrospective | none |
-| Pin Seavmuy | Merged US-04 into `main` | Help review US-03 pull request | none |
-| Pich Sovann | Finished US-03 implementation | Clean up warnings and open PR for US-03 | none |
-| Tep Bopha | Finished US-03 unit tests | Run full `ctest` suite with Pich Sovann | none |
+| Sok Dara | Reviewed `events.csv` schema for US-04 | Prepare Sprint 1 review demo with client | none |
+| Chan Minea | Kept board up to date and updated burndown chart | Prepare Start/Stop/Continue retrospective | none |
+| Pin Seavmuy | Drafted US-04 event file loader (not yet merged) | Finish US-04 tests in Sprint 2 | none |
+| Pich Sovann | Reviewed `Club` approval flag for US-03 | Implement US-03 in Sprint 2 | none |
+| Tep Bopha | Outlined test cases for US-03 | Pair with Pich Sovann on US-03 in Sprint 2 | none |
 
 Blockers: none
-Points left on the board: 5
+Points left on the board: 8
