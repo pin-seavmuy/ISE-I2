@@ -6,7 +6,7 @@
 | Daily 1 | 2026-12-19 | 8 | US-05 Register for an Open Event (5 pts) |
 | Daily 2 | 2026-12-20 | 8 | nothing (US-04 waiting in review) |
 | Daily 3 | 2026-12-21 | 5 | US-04 Browse Upcoming Events (3 pts) |
-| End | 2026-12-21 | 5 | (to be finalized in Task 5) |
+| End | 2026-12-21 | 5 | US-03 not done (moved back to To do for Sprint 2) |
 
 ```mermaid
 xychart-beta
