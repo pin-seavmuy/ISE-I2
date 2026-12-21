@@ -42,6 +42,9 @@ Registration RegistrationService::registerStudent(
 
     // TODO 2 (rule BR-01): if no seat is left (compare seatsTaken
     // with event.capacity), throw EventFull.
+    if (seatsTaken >= event.capacity) {
+        throw EventFull{};
+    }
 
     Registration registration{nextId_, std::to_string(eventId), studentId, now};
     ++nextId_;
