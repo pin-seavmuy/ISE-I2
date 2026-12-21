@@ -48,6 +48,8 @@ TEST(RegistrationService, RejectsWhenTheEventIsFull) {
 }
 
 // TODO 3 (rule BR-04): write
-//   TEST(RegistrationService, RejectsAnEventInThePast)
-// The student registers after the start, for example at(21, 9).
-// Expect EventInPast.
+TEST(RegistrationService, RejectsAnEventInThePast) {
+    RegistrationService service;
+    service.addEvent(1, 2, at(20, 18));
+    EXPECT_THROW(service.registerStudent("e20230001", 1, at(21, 9)), EventInPast);
+}
