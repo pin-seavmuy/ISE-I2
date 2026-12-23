@@ -10,6 +10,7 @@
 | `sprint-review.md` | Done/not-done check, Sprint 1 velocity (5 points), and client remarks |
 | `retrospective.md` | Start / Stop / Continue notes, two Sprint 2 actions, and Sprint 2 Scrum Master |
 | `README.md` | Index of Lab-07 deliverables, reused inputs, code changes, and change log |
+| `challenge/notes.md` | Optional challenge: WIP limit rule, expectation, 4-day log, and Sprint 2 decision |
 
 ## Inputs reused
 
